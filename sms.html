@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link npm i bootstrap@6.0.0-alpha.2>
+    <link href="htts://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Student Attendance Management</title>
+
+    <link rel="stylesheet" href="sms.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <span>●</span> Attendance
+    </div>
+
+    <ul>
+        
+          <li class="active">Overview</li>  
+        </a>
+              <a href="manage0_attendance.html" style="text-decoration: none; color: #00ff66;">
+            <i class="fas fa-calendar-check"></i>
+      <li class="active">Manage Attendance</li>  </a>
+        <a href="manage3_attendance.html" style="text-decoration: none;color:#00ff66;">
+          <li class="active">Student's list</li>  
+        </a>
+          <a href="manage2_attendance.html" style="text-decoration: none;color: #00ff66; " >
+          <li class="active" style="text-decoration: none;">Reports</li>  
+        </a>
+    </ul>
+</div>
+
+<div class="main">
+
+    <header>
+        <h2>Student Attendance Management</h2>
+
+        <div class="search">
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="profile">Admin 👤</div>
+    </header>
+
+    <section class="welcome">
+        <h2>Hello Student! 👋</h2>
+        <p>We hope you're having a great day.</p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="cards">
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <div>
+                <h2 id="totalStudents">80</h2>
+                <p>TOTAL STUDENTS</p>
+            </div>
+        </div>
+
+        <div class="card green">
+            <div class="icon">✓</div>
+            <div>
+                <h2 id="presentStudents">50</h2>
+                <p>PRESENT TODAY</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">☹</div>
+            <div>
+                <h2 id="absentStudents">30</h2>
+                <p>ABSENT TODAY</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">◷</div>
+            <div>
+                <h2>5</h2>
+                <p>LATE STUDENTS</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Charts -->
+    <section class="dashboard">
+
+        <div class="panel attendance">
+            <h3>Total Attendance Report</h3>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <div id="chart"></div>
+    <style>#chart {
+  max-width: 400px;
+  margin: 20px auto;
+}</style>
+    <script src="graph.js"></script>    
+
+        </div>
+    
+        <div class="panel">
+            <h3>Weekly Absend</h3>
+            <div id="chart1">
+        
+            </div>
+    
+          
+<style>
+  #chart1{
+  max-width: 450px;
+  height: 300px;
+  color: #1e693c;
+  margin: 35px auto;
+}
+
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="chart.js"></script>
+</div>
+
+
+        <div class="panel" >
+            <h3>Students by Gender Distribution</h3>
+            <div class="chart-box">
+
+    <canvas id="genderChart"></canvas>
+</div>
+<style>
+.chart-box {
+    width: 600px;
+    height: 350px;
+    padding: 20px;
+    align-items: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px #ccc;
+
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="gender.js"></script>
+        </div>
+
+        <div class="panel">
+            <h3>Top 6 Attendant</h3>
+
+            <div class="student">
+                <span>shiv jadhav</span>
+                <b>100%</b>
+                <span>30 days</span>
+            </div>
+
+            <div class="student">
+                <span>kailash jadhav</span>
+                <b>100%</b>
+                <span>30 days</span>
+            </div>
+
+            <div class="student">
+                <span>shakti jadhav</span>
+                <b>97.67%</b>
+                <span>27 days</span>
+            </div>
+
+            <div class="student">
+                <span>mayur more</span>
+                <b>91.67%</b>
+                <span>27 days</span>
+            </div>
+  <div class="student">
+                <span>Priya Patil</span>
+                <b>90.00%</b>
+                <span>26 days</span>
+            </div>
+  <div class="student">
+                <span>nandani chavhan</span>
+                <b>86.67%</b>
+                <span>20 days</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>

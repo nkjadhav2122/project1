@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link npm i bootstrap@6.0.0-alpha.2>
+
+<title>Daily Attendance Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    max-width: 1100px;
+    margin: auto;
+    box-shadow: 0 2px 12px #ddd;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+input, select, .download {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.download {
+    background: #e9f6f7;
+    cursor: pointer;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+thead {
+    background: #4384df;
+    color: white;
+}
+
+th {
+    padding: 12px 8px;
+    font-size: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 12px;
+}
+
+.student {
+    text-align: left;
+    font-weight: bold;
+}
+
+.student small {
+    display: block;
+    color: #999;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.status button {
+    padding: 7px 9px;
+    margin: 2px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.status button.active[data-status="P"] {
+    background: #4789e5;
+    color: white;
+}
+
+.status button.active[data-status="A"] {
+    background: #d92323;
+    color: white;
+}
+
+.status button.active[data-status="HD"] {
+    background: #dc8067;
+    color: white;
+}
+
+.week {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.day {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ddd;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.day.P { background: #f0a14b; }
+.day.A { background: #e34b3f; }
+.day.HD { background: #d28a70; }
+
+.absent {
+    width: 35px;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.edit {
+    color: #4384df;
+    cursor: pointer;
+    font-size: 18px;
+    border: none;
+    background: none;
+}
+
+@media(max-width:600px) {
+    body { padding: 8px; }
+    .container { padding: 10px; }
+    .topbar { align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <h3>Daily Attendance : BCA sem v</h3>
+
+        <input type="date" id="date">
+
+        <button class="download" onclick="downloadReport()">
+            Download Report
+        </button>
+
+        <select id="sort" onchange="sortStudents()">
+            <option value="default">Sort By - Date</option>
+            <option value="name">Sort By - Name</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+    <table id="attendanceTable">
+
+        <thead>
+        <tr>
+            <th>#</th>
+            <th style="margin: 9%;">Student Name</th>
+            <th>Status</th>
+            <th>Weekly Status</th>
+            <th>Absent Days</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+
+    </table>
+    </div>
+
+</div>
+
+<script>
+
+// Sample student data
+const students = [
+    {
+        name: "mahendra dhoni",
+        roll: "1",
+        status: "P",
+        week: ["P","P","HD","P","P","A","P"]
+    },
+    {
+        name: "Virat kolhi",
+        roll: "2",
+        status: "P",
+        week: ["P","HD","P","P","A","P","P"]
+    },
+    {
+        name: "raju sonwane",
+        roll: "3",
+        status: "A",
+        week: ["P","A","A","P","A","P","P"]
+    },
+    {
+        name: "mayur more",
+        roll: "4",
+        status: "HD",
+        week: ["P","P","HD","P","A","P","P"]
+    },
+    {
+        name: "kailash jadhav",
+        roll: "5",
+        status: "P",
+        week: ["A","P","P","HD","P","A","P"]
+    },
+   
+     {
+        name: "rahul pawara",
+        roll: "6",
+        status: "P",
+        week: ["P","HD","P","P","P","A","A"]
+    },
+     {
+        name: "raj thakare",
+        roll: "7",
+        status: "P",
+        week: ["A","P","HD","P","P","P","A"]
+    },
+     {
+        name: "nandani chavhan",
+        roll: "8",
+        status: "P",
+        week: ["P","A","P","P","P","P","A"]
+    },
+     {
+        name: "pranjal joshi",
+        roll: "9",
+        status: "P",
+        week: ["A","A","A","A","P","P","A"]
+    },
+     {
+        name: "sonali kasabe ",
+        roll: "10",
+        status: "P",
+        week: ["A","P","A","A","P","P","A"]
+    },
+     {
+        name: "vaishnavi Thakur",
+        roll: "11",
+        status: "P",
+        week: ["A","P","HD","P","P","A","A"]
+    },
+     {
+        name: "Soham Patel",
+        roll: "12",
+        status: "P",
+        week: ["A","A","P","P","P","P","A"]
+    },
+     {
+        name: "Allen Dorsch",
+        roll: "13",
+        status: "A",
+        week: ["A","P","P","A","P","P","A"]
+    },
+     {
+        name: "mohini deore",
+        roll: "14",
+        status: "A",
+        week: ["P","P","A","A","A","P","A"]
+    },
+     {
+        name: "shakti jadhav",
+        roll: "15",
+        status: "P",
+        week: ["P","P","P","P","P","P","A"]
+    },
+     {
+        name: "shiv jadhav",
+        roll: "16",
+        status: "P",
+        week: ["P","P","P","P","P","P","P"]
+    },
+     {
+        name: "prajakta kharatkmal ",
+        roll: "17",
+        status: "A",
+        week: ["P","A","P","A","A","P","A"]
+    },
+     {
+        name: "kalpesh marathe",
+        roll: "18",
+        status: "A",
+        week: ["A","A","A","A","P","P","A"]
+    },
+     {
+        name: "Rahul Sharma ",
+        roll: "19",
+        status: "p",
+        week: ["P","P","P","P","P","P","A"]
+    },
+     {
+        name: "Priya Patil",
+        roll: "20",
+        status: "P",
+        week: ["A","P","A","P","A","P","A"]
+    },
+    
+    
+    
+
+];
+
+const days = ["08","09","10","11","12","13","14"];
+
+function renderStudents() {
+
+    const tbody = document.getElementById("studentList");
+    tbody.innerHTML = "";
+
+    students.forEach((student, index) => {
+
+        const absent = student.week.filter(x => x === "A").length;
+
+        let weekHTML = student.week.map((status, i) => `
+            <div>
+                <div style="font-size:9px;margin-bottom:4px">
+                    ${days[i]}
+                </div>
+                <div class="day ${status}" title="${status}">
+                    ${status === "HD" ? "H" : status}
+                </div>
+            </div>
+        `).join("");
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${index + 1}</td>
+
+            <td class="student">
+                ${student.name}
+                <small>Class B.C Code: ${student.roll}</small>
+            </td>
+
+            <td class="status">
+                ${["P","A","HD"].map(s => `
+                    <button
+                    class="${student.status === s ? "active" : ""}"
+                    data-status="${s}"
+                    onclick="changeStatus(${index}, '${s}')">
+                    ${s}
+                    </button>
+                `).join("")}
+            </td>
+
+            <td>
+                <div class="week">${weekHTML}</div>
+            </td>
+
+            <td>
+                <input class="absent" value="${absent}" readonly>
+            </td>
+
+            <td>
+                <button class="edit"
+                onclick="editStudent(${index})">✎</button>
+            </td>
+        `;
+
+        tbody.appendChild(row);
+    });
+}
+
+// Change today's attendance
+function changeStatus(index, status) {
+
+    students[index].status = status;
+
+    // Update the last weekly day
+    students[index].week[6] = status;
+
+    renderStudents();
+}
+
+// Edit student name
+function editStudent(index) {
+
+    const newName = prompt(
+        "Enter student name:",
+        students[index].name
+    );
+
+    if (newName && newName.trim()) {
+        students[index].name = newName.trim();
+        renderStudents();
+    }
+}
+
+// Sort students
+function sortStudents() {
+
+    const value = document.getElementById("sort").value;
+
+    if (value === "name") {
+        students.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+    }
+
+    renderStudents();
+}
+
+// Download CSV attendance report
+function downloadReport() {
+
+    let csv = "Roll Number,Student Name,Today Status,Absent Days\n";
+
+    students.forEach(s => {
+
+        let absent = s.week.filter(x => x === "A").length;
+
+        csv += `${s.roll},${s.name},${s.status},${absent}\n`;
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "attendance_report.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// Set today's date
+document.getElementById("date").value =
+    new Date().toISOString().split("T")[0];
+
+renderStudents();
+
+</script>
+
+</body>
+</html>

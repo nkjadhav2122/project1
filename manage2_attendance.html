@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link npm i bootstrap@6.0.0-alpha.2>
+
+<title>All Student Report Cards</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f3f6fc;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #172554;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.print-btn {
+    background: #2563eb;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #ddd;
+    border-top: 5px solid #2563eb;
+}
+
+.school {
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.school h2 {
+    color: #1e40af;
+    margin: 5px;
+}
+
+.school p {
+    color: #777;
+    font-size: 13px;
+}
+
+.student-info {
+    margin: 20px 0;
+    line-height: 2;
+    color: #333;
+}
+
+.student-info span {
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+}
+
+th, td {
+    padding: 12px 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 13px;
+}
+
+.percentage {
+    text-align: center;
+    background: #eff6ff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+}
+
+.percentage h2 {
+    color: #2563eb;
+    margin: 5px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    font-size: 12px;
+    color: #555;
+}
+
+@media(max-width: 750px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .header button {
+        display: none;
+    }
+
+    .report-grid {
+        display: block;
+    }
+
+    .report-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>All Students Attendance Report</h2>
+
+        <button class="print-btn" onclick="window.print()">
+            Print All Reports
+        </button>
+    </div>
+
+    <div class="report-grid" id="reports"></div>
+
+</div>
+
+<script>
+
+// Sample student attendance data
+const students = [
+    {
+        name: "mahendra dhoni",
+        roll: "01",
+        class: "BCA",
+        total: 30,
+        present: 25,
+        absent: 3,
+        half: 2
+    },
+    {
+        name: "Virat kolhi",
+        roll: "02",
+        class: "BCA",
+        total: 30,
+        present: 20,
+        absent: 10,
+        half: 0
+    },{
+        name: "raju sonwane",
+        roll: "03",
+        class: "BCA",
+        total: 30,
+        present: 5,
+        absent: 5,
+        half: 20
+    },{
+        name: "mayur more",
+        roll: "04",
+        class: "BCA",
+        total: 30,
+        present: 28,
+        absent: 0,
+        half: 2
+    },{
+        name: "kailash jadhav",
+        roll: "05",
+        class: "BCA",
+        total: 30,
+        present: 30,
+        absent:0,
+        half: 0
+    },{
+        name: "rahul pawara",
+        roll: "06",
+        class: "BCA",
+        total: 30,
+        present: 15,
+        absent: 13,
+        half: 2
+    },{
+        name: "raj thakare",
+        roll: "07",
+        class: "BCA",
+        total: 30,
+        present: 22,
+        absent: 3,
+        half: 7
+    },{
+        name: "nandani chavhan",
+        roll: "08",
+        class: "BCA",
+        total: 30,
+        present: 25,
+        absent: 3,
+        half: 2
+    },{
+        name: "pranjal joshi",
+        roll: "09",
+        class: "BCA",
+        total: 30,
+        present: 2,
+        absent: 3,
+        half: 25
+    },{
+        name: "sonali kasabe",
+        roll: "10",
+        class: "BCA",
+        total: 30,
+        present: 0,
+        absent: 3,
+        half: 28
+    },{
+        name: "vaishnavi Thakur",
+        roll: "11",
+        class: "BCA",
+        total: 30,
+        present: 10,
+        absent:19,
+        half: 1
+    },
+    {
+        name: "Soham Patel",
+        roll: "12",
+        class: "BCA",
+        total: 30,
+        present: 22,
+        absent: 5,
+        half: 3
+    },
+    {
+        name: "Allen Dorsch",
+        roll: "13",
+        class: "BCA",
+        total: 30,
+        present: 27,
+        absent: 2,
+        half: 1
+    },
+    {
+        name: "mohini deore",
+        roll: "14",
+        class: "BCA",
+        total: 30,
+        present: 5,
+        absent: 3,
+        half: 22
+    },
+    {
+        name: "shakti jadhav",
+        roll: "15",
+        class: "BCA",
+        total: 30,
+        present: 25,
+        absent: 0,
+        half: 5
+    },
+    {
+        name: "shiv jadhav",
+        roll: "16",
+        class: "BCA",
+        total: 30,
+        present: 30,
+        absent: 0,
+        half: 0
+    },
+    {
+        name: "prajakta kharatkmal",
+        roll: "17",
+        class: "BCA",
+        total: 30,
+        present: 20,
+        absent: 6,
+        half: 4
+    },
+    {
+        name: "kalpesh marathe",
+        roll: "18",
+        class: "BCA",
+        total: 30,
+        present: 10,
+        absent: 10,
+        half: 10
+    },
+    {
+        name: "Rahul Sharma",
+        roll: "19",
+        class: "BCA",
+        total: 30,
+        present: 24,
+        absent: 4,
+        half: 2
+    },
+    {
+        name: "Priya Patil",
+        roll: "20",
+        class: "BCA",
+        total: 30,
+        present: 26,
+        absent: 2,
+        half: 2
+    }
+];
+
+function showReports() {
+
+    const reports = document.getElementById("reports");
+
+    reports.innerHTML = students.map((s, index) => {
+
+        const percentage = (
+            ((s.present + s.half * 0.5) / s.total) * 100
+        ).toFixed(2);
+
+        return `
+        <div class="report-card">
+
+            <div class="school">
+                <h2>STUDENT ATTENDANCE REPORT</h2>
+                <p>Student Attendance Management System</p>
+                <h3>Academic Year 2026-27</h3>
+            </div>
+
+            <div class="student-info">
+                <div><span>Student Name:</span> ${s.name}</div>
+                <div><span>Roll Number:</span> ${s.roll}</div>
+                <div><span>Class:</span> ${s.class}</div>
+                <div><span>Report No:</span> ${index + 1}</div>
+            </div>
+
+            <h3>Attendance Summary</h3>
+
+            <table>
+                <tr>
+                    <th>Total Days</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Half Day</th>
+                </tr>
+
+                <tr>
+                    <td>${s.total}</td>
+                    <td>${s.present}</td>
+                    <td>${s.absent}</td>
+                    <td>${s.half}</td>
+                </tr>
+            </table>
+
+            <div class="percentage">
+                <p>Overall Attendance Percentage</p>
+                <h2>${percentage}%</h2>
+            </div>
+
+            <div class="footer">
+                <p>
+                    Class Teacher Signature</p>
+                <p>Principal Signature</p>
+            </div>
+
+        </div>
+        `;
+    }).join("");
+}
+
+showReports();
+
+</script>
+
+</body>
+</html>
