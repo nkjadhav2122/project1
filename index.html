@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Attendance Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<style>
+body {
+    background: #f1f4f9;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    color: #263b63;
+    font-weight: bold;
+}
+
+.card-box {
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.form-control {
+    margin-bottom: 10px;
+}
+
+.date-input {
+    max-width: 200px;
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+table {
+    background: white;
+    vertical-align: middle !important;
+}
+
+.present {
+    color: green;
+    font-weight: bold;
+}
+
+.absent {
+    color: red;
+    font-weight: bold;
+}
+</style>
+<div class="container-fluid p-4">
+
+    <h2 class="text-center mb-4">
+        Student Daily Attendance Management
+    </h2>
+
+    <!-- Dashboard -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card-box bg-primary">
+                <h5>Total Students</h5>
+                <h2 id="total">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box bg-success">
+                <h5>Present Students</h5>
+                <h2 id="present">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box bg-danger">
+                <h5>Absent Students</h5>
+                <h2 id="absent">0</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Student -->
+    <div class="card p-4 mb-4">
+
+        <h4>Add New Student</h4>
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <input type="text" id="roll_no"
+                class="form-control" placeholder="Roll Number">
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" id="name"
+                class="form-control" placeholder="Student Name">
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" id="class_name"
+                class="form-control" placeholder="Class">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary w-100"
+                onclick="addStudent()">Add Student</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Attendance -->
+    <div class="card p-4">
+
+        <div class="d-flex justify-content-between flex-wrap mb-3">
+            <h4>Daily Attendance</h4>
+
+            <input type="date" id="attendanceDate"
+            class="form-control date-input">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Attendance Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <button class="btn btn-success"
+        onclick="saveAttendance()">
+            Save Attendance
+        </button>
+
+        <button class="btn btn-info mt-2"
+        onclick="loadReport()">
+            View Attendance Report
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('', filename='script.js') }}"></script>
+
+</body>
+</html>
